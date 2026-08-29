@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CED Dashboard - TeachTrack</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+<div class="min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200">
+
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <div>
+
+                <h1 class="text-xl font-bold text-gray-800">
+                    TeachTrack
+                </h1>
+
+                <p class="text-sm text-gray-500">
+                    Practice Teaching Management System
+                </p>
+
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <span class="text-sm font-medium">
+                    {{ auth()->user()->name }}
+                </span>
+
+                <form
+                    method="POST"
+                    action="{{ route('logout') }}"
+                >
+                    @csrf
+
+                    <button
+                        type="submit"
+                        class="px-4 py-2 text-sm bg-gray-800 text-white rounded-md hover:bg-gray-700"
+                    >
+                        Logout
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+
+        <!-- Header -->
+        <div class="mb-8">
+
+            <h2 class="text-3xl font-bold">
+                Welcome, {{ auth()->user()->name }}!
+            </h2>
+
+            <p class="mt-2 text-gray-600">
+                Campus Executive Director Dashboard
+            </p>
+
+            <div class="mt-3 inline-block px-3 py-1 text-sm rounded-full bg-gray-200">
+                View Only
+            </div>
+
+        </div>
+
+
+        <!-- Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+            <!-- Student Teachers -->
+            <div class="bg-white rounded-lg shadow-sm p-6">
+
+                <p class="text-sm text-gray-500">
+                    Student Teachers
+                </p>
+
+                <h3 class="text-3xl font-bold mt-2">
+                    {{ $studentTeacherCount }}
+                </h3>
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Total student teachers
+                </p>
+
+            </div>
+
+
+            <!-- Partner Schools -->
+            <div class="bg-white rounded-lg shadow-sm p-6">
+
+                <p class="text-sm text-gray-500">
+                    Partner Schools
+                </p>
+
+                <h3 class="text-3xl font-bold mt-2">
+                    {{ $partnerSchoolCount }}
+                </h3>
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Registered partner schools
+                </p>
+
+            </div>
+
+
+            <!-- Deployments -->
+            <div class="bg-white rounded-lg shadow-sm p-6">
+
+                <p class="text-sm text-gray-500">
+                    Deployments
+                </p>
+
+                <h3 class="text-3xl font-bold mt-2">
+                    {{ $deploymentCount }}
+                </h3>
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Current deployments
+                </p>
+
+            </div>
+
+
+            <!-- Evaluations -->
+            <div class="bg-white rounded-lg shadow-sm p-6">
+
+                <p class="text-sm text-gray-500">
+                    Evaluations
+                </p>
+
+                <h3 class="text-3xl font-bold mt-2">
+                    {{ $evaluationCount }}
+                </h3>
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Recorded evaluations
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Monitoring -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+
+            <h3 class="text-xl font-semibold mb-6">
+                Practice Teaching Monitoring
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- Student Teachers -->
+                <a
+                    href="{{ route('student-teachers.index') }}"
+                    class="border border-gray-200 rounded-lg p-5 hover:bg-gray-50 transition"
+                >
+
+                    <h4 class="font-semibold">
+                        Student Teacher Records
+                    </h4>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        View student teacher information and status.
+                    </p>
+
+                </a>
+
+
+                <!-- Deployments -->
+                <a
+                    href="{{ route('deployments.index') }}"
+                    class="border border-gray-200 rounded-lg p-5 hover:bg-gray-50 transition"
+                >
+
+                    <h4 class="font-semibold">
+                        Deployment Overview
+                    </h4>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        View current and completed deployments.
+                    </p>
+
+                </a>
+
+
+                <!-- Partner Schools -->
+                <a
+                    href="{{ route('partner-schools.index') }}"
+                    class="border border-gray-200 rounded-lg p-5 hover:bg-gray-50 transition"
+                >
+
+                    <h4 class="font-semibold">
+                        Partner Schools
+                    </h4>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        View registered partner schools.
+                    </p>
+
+                </a>
+
+
+                <!-- Evaluations -->
+                <a
+                    href="{{ route('evaluations.index') }}"
+                    class="border border-gray-200 rounded-lg p-5 hover:bg-gray-50 transition"
+                >
+
+                    <h4 class="font-semibold">
+                        Evaluation Summary
+                    </h4>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        View evaluation records and results.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
